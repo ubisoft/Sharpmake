@@ -236,7 +236,7 @@ namespace Sharpmake.UnitTests
                     BuildSystem = BuildSystem.FastBuild,
                     Framework = DotNetFramework.net8_0,
                     ProcessorArchitecture = ProcessorArchitecture.x64,
-                    InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX
+                    InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX
                 });
                 AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release)
                 {

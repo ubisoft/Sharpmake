@@ -17,7 +17,7 @@ namespace Sharpmake.UnitTests
         [TestCase(Platform.win32, 0, 0, "Win32")]
         [TestCase(Platform.win64, 0, 0, "x64")]
         [TestCase(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.Baseline, "x64")]
-        [TestCase(Platform.win64, 0, InstructionSetLevel.APX, "x64")] // APX is not a Visual Studio platform
+        [TestCase(Platform.win64, 0, InstructionSetLevel.x64_APX, "x64")] // APX is not a Visual Studio platform
         [TestCase(Platform.win64, ProcessorArchitecture.arm64, 0, "ARM64")]
         [TestCase(Platform.linux, 0, 0, "x64")]
         public void ToolchainPlatformString_PerCombination(Platform platform, ProcessorArchitecture arch, InstructionSetLevel level, string expected)
@@ -61,8 +61,8 @@ namespace Sharpmake.UnitTests
 
         [TestCase(Platform.win32, 0, 0, "Win32")]
         [TestCase(Platform.win64, 0, 0, "x64")]
-        [TestCase(Platform.win64, 0, InstructionSetLevel.APX, "x64-APX")]
-        [TestCase(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.APX, "x64-APX")]
+        [TestCase(Platform.win64, 0, InstructionSetLevel.x64_APX, "x64-APX")]
+        [TestCase(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.x64_APX, "x64-APX")]
         [TestCase(Platform.win64, ProcessorArchitecture.arm64, 0, "ARM64")]
         [TestCase(Platform.linux, 0, 0, "x64")]
         public void SolutionPlatformName_PerCombination(Platform platform, ProcessorArchitecture arch, InstructionSetLevel level, string expected)
@@ -115,7 +115,7 @@ namespace Sharpmake.UnitTests
                 SourceRootPath = Directory.GetCurrentDirectory() + "/[project.Name]";
                 AddTargets(
                     new Target(Platform.win64, DevEnv.vs2026, Optimization.Release),
-                    new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.APX },
+                    new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.x64_APX },
                     new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
             }
         }
@@ -127,7 +127,7 @@ namespace Sharpmake.UnitTests
             {
                 AddTargets(
                     new Target(Platform.win64, DevEnv.vs2026, Optimization.Release),
-                    new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.APX },
+                    new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.x64_APX },
                     new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
             }
 

@@ -102,7 +102,7 @@ namespace Sharpmake.UnitTests
             public ApxToolsetProject()
             {
                 SourceRootPath = Directory.GetCurrentDirectory() + "/[project.Name]";
-                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Debug | Optimization.Release) { InstructionSetLevel = InstructionSetLevel.APX });
+                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Debug | Optimization.Release) { InstructionSetLevel = InstructionSetLevel.x64_APX });
             }
 
             [Configure(Optimization.Debug)]

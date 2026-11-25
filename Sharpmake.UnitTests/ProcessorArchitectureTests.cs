@@ -29,7 +29,7 @@ namespace Sharpmake.UnitTests
 
         // The effective values replace the unset architecture and level by the defaults, the other fragments are untouched
         [TestCase(Platform.win64, 0, 0, ProcessorArchitecture.x64, InstructionSetLevel.Baseline)]
-        [TestCase(Platform.win64, ProcessorArchitecture.arm64, InstructionSetLevel.APX, ProcessorArchitecture.arm64, InstructionSetLevel.APX)]
+        [TestCase(Platform.win64, ProcessorArchitecture.arm64, InstructionSetLevel.x64_APX, ProcessorArchitecture.arm64, InstructionSetLevel.x64_APX)]
         [TestCase(Platform.win32, 0, 0, ProcessorArchitecture.x86, InstructionSetLevel.Baseline)]
         public void GetEffectiveFragmentsValue_ResolvesDefaults(Platform platform, ProcessorArchitecture arch, InstructionSetLevel level, ProcessorArchitecture expectedArch, InstructionSetLevel expectedLevel)
         {
@@ -87,7 +87,7 @@ namespace Sharpmake.UnitTests
         public void GetInstructionSetLevel_UnsetIsBaseline_ExplicitWins()
         {
             Assert.That(Util.GetInstructionSetLevel(T(Platform.win64, 0, 0)), Is.EqualTo(InstructionSetLevel.Baseline));
-            Assert.That(Util.GetInstructionSetLevel(T(Platform.win64, 0, InstructionSetLevel.APX)), Is.EqualTo(InstructionSetLevel.APX));
+            Assert.That(Util.GetInstructionSetLevel(T(Platform.win64, 0, InstructionSetLevel.x64_APX)), Is.EqualTo(InstructionSetLevel.x64_APX));
         }
 
         [Test]
@@ -112,8 +112,8 @@ namespace Sharpmake.UnitTests
         [TestCase(Platform.win64, ProcessorArchitecture.x64, 0)]
         [TestCase(Platform.win64, ProcessorArchitecture.arm64, 0)]
         [TestCase(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.Baseline)]
-        [TestCase(Platform.win64, 0, InstructionSetLevel.APX)]
-        [TestCase(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.APX)]
+        [TestCase(Platform.win64, 0, InstructionSetLevel.x64_APX)]
+        [TestCase(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.x64_APX)]
         [TestCase(Platform.win64, ProcessorArchitecture.arm64, InstructionSetLevel.Baseline)]
         [TestCase(Platform.win32, ProcessorArchitecture.x86, InstructionSetLevel.Baseline)]
         [TestCase(Platform.linux, ProcessorArchitecture.x64, 0)]
@@ -129,11 +129,11 @@ namespace Sharpmake.UnitTests
         [TestCase(Platform.mac, ProcessorArchitecture.arm64, 0, TestName = "mac+arm64 (not yet supported)")]
         [TestCase(Platform.android, ProcessorArchitecture.arm64, 0, TestName = "android+arm64 (not yet supported)")]
         [TestCase(Platform.linux, ProcessorArchitecture.arm64, 0, TestName = "linux+arm64 (not yet supported)")]
-        [TestCase(Platform.win32, 0, InstructionSetLevel.APX, TestName = "win32+APX")]
-        [TestCase(Platform.win32, ProcessorArchitecture.x86, InstructionSetLevel.APX, TestName = "win32+x86+APX")]
-        [TestCase(Platform.win64, ProcessorArchitecture.arm64, InstructionSetLevel.APX, TestName = "win64+arm64+APX")]
-        [TestCase(Platform.linux, 0, InstructionSetLevel.APX, TestName = "linux+APX")]
-        [TestCase(Platform.mac, 0, InstructionSetLevel.APX, TestName = "mac+APX")]
+        [TestCase(Platform.win32, 0, InstructionSetLevel.x64_APX, TestName = "win32+APX")]
+        [TestCase(Platform.win32, ProcessorArchitecture.x86, InstructionSetLevel.x64_APX, TestName = "win32+x86+APX")]
+        [TestCase(Platform.win64, ProcessorArchitecture.arm64, InstructionSetLevel.x64_APX, TestName = "win64+arm64+APX")]
+        [TestCase(Platform.linux, 0, InstructionSetLevel.x64_APX, TestName = "linux+APX")]
+        [TestCase(Platform.mac, 0, InstructionSetLevel.x64_APX, TestName = "mac+APX")]
         public void Verify_InvalidCombination_Throws(Platform platform, ProcessorArchitecture arch, InstructionSetLevel level)
         {
             var target = T(platform, arch, level);
@@ -150,14 +150,14 @@ namespace Sharpmake.UnitTests
         [TestCase(DevEnv.make)]
         public void Verify_ApxWithOlderOrNonVisualStudioDevEnv_Throws(DevEnv devEnv)
         {
-            var ex = Assert.Throws<Error>(() => Util.VerifyProcessorArchitectureAndLevel(T(Platform.win64, 0, InstructionSetLevel.APX, devEnv)));
+            var ex = Assert.Throws<Error>(() => Util.VerifyProcessorArchitectureAndLevel(T(Platform.win64, 0, InstructionSetLevel.x64_APX, devEnv)));
             Assert.That(ex.Message, Does.Contain("vs2026"));
         }
 
         [Test]
         public void Verify_ApxWithVs2026_DoesNotThrow()
         {
-            Assert.That(() => Util.VerifyProcessorArchitectureAndLevel(T(Platform.win64, 0, InstructionSetLevel.APX, DevEnv.vs2026)), Throws.Nothing);
+            Assert.That(() => Util.VerifyProcessorArchitectureAndLevel(T(Platform.win64, 0, InstructionSetLevel.x64_APX, DevEnv.vs2026)), Throws.Nothing);
         }
     }
 }

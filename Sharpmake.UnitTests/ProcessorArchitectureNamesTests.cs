@@ -43,7 +43,7 @@ namespace Sharpmake.UnitTests
         {
             string unset = T(Platform.win64, 0, 0).GetTargetString();
             string arm64 = T(Platform.win64, ProcessorArchitecture.arm64, 0).GetTargetString();
-            string apx = T(Platform.win64, 0, InstructionSetLevel.APX).GetTargetString();
+            string apx = T(Platform.win64, 0, InstructionSetLevel.x64_APX).GetTargetString();
 
             Assert.That(new[] { unset, arm64, apx }, Is.Unique);
             Assert.That(arm64, Does.Contain("arm64"));
@@ -61,7 +61,7 @@ namespace Sharpmake.UnitTests
         }
 
         [TestCase(InstructionSetLevel.Baseline, true)]
-        [TestCase(InstructionSetLevel.APX, false)]
+        [TestCase(InstructionSetLevel.x64_APX, false)]
         public void AndMask_UnsetLevel_IsBaseline(object mask, bool expected)
         {
             Assert.That(T(Platform.win64, 0, 0).AndMask(mask), Is.EqualTo(expected));
@@ -70,10 +70,10 @@ namespace Sharpmake.UnitTests
         [Test]
         public void AndMask_ExplicitValues_AreMatchedAsIs()
         {
-            var apx = T(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.APX);
+            var apx = T(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.x64_APX);
             var arm64 = T(Platform.win64, ProcessorArchitecture.arm64, 0);
 
-            Assert.That(apx.AndMask(InstructionSetLevel.APX), Is.True);
+            Assert.That(apx.AndMask(InstructionSetLevel.x64_APX), Is.True);
             Assert.That(apx.AndMask(InstructionSetLevel.Baseline), Is.False);
             Assert.That(arm64.AndMask(ProcessorArchitecture.arm64), Is.True);
             Assert.That(arm64.AndMask(ProcessorArchitecture.x64), Is.False);
@@ -106,8 +106,8 @@ namespace Sharpmake.UnitTests
         public void IsIncludeIn_DifferentArchitectureOrLevel_IsFalse()
         {
             Assert.That(T(Platform.win64, 0, 0).IsIncludeIn(T(Platform.win64, ProcessorArchitecture.arm64, 0)), Is.False);
-            Assert.That(T(Platform.win64, 0, 0).IsIncludeIn(T(Platform.win64, 0, InstructionSetLevel.APX)), Is.False);
-            Assert.That(T(Platform.win64, 0, InstructionSetLevel.APX).IsIncludeIn(T(Platform.win64, 0, 0)), Is.False);
+            Assert.That(T(Platform.win64, 0, 0).IsIncludeIn(T(Platform.win64, 0, InstructionSetLevel.x64_APX)), Is.False);
+            Assert.That(T(Platform.win64, 0, InstructionSetLevel.x64_APX).IsIncludeIn(T(Platform.win64, 0, 0)), Is.False);
         }
 
         [Test]
@@ -263,8 +263,8 @@ namespace Sharpmake.UnitTests
         [TestCase(Platform.win32, 0, 0, "Win32")]
         [TestCase(Platform.win64, 0, 0, "Win64")]
         [TestCase(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.Baseline, "Win64")]
-        [TestCase(Platform.win64, 0, InstructionSetLevel.APX, "Win64APX")]
-        [TestCase(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.APX, "Win64APX")]
+        [TestCase(Platform.win64, 0, InstructionSetLevel.x64_APX, "Win64APX")]
+        [TestCase(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.x64_APX, "Win64APX")]
         [TestCase(Platform.win64, ProcessorArchitecture.arm64, 0, "Win64Armv8")]
         [TestCase(Platform.linux, 0, 0, "Linux")]
         public void GetDisambiguatedPlatformString_AppendsOnlyNonDefaultToken(Platform platform, ProcessorArchitecture arch, InstructionSetLevel level, string expected)
@@ -279,7 +279,7 @@ namespace Sharpmake.UnitTests
         }
 
         [TestCase(0, 0, "Win64")]
-        [TestCase(0, InstructionSetLevel.APX, "Win64APX")]
+        [TestCase(0, InstructionSetLevel.x64_APX, "Win64APX")]
         [TestCase(ProcessorArchitecture.arm64, 0, "Win64Armv8")]
         public void Resolver_TargetPlatform_UsesTargetAwareString(ProcessorArchitecture arch, InstructionSetLevel level, string expected)
         {
@@ -292,7 +292,7 @@ namespace Sharpmake.UnitTests
         // What custom solution platform names append to tell the targets sharing a toolchain platform apart
         [TestCase(Platform.win64, 0, 0, "")]
         [TestCase(Platform.win64, ProcessorArchitecture.x64, InstructionSetLevel.Baseline, "")]
-        [TestCase(Platform.win64, 0, InstructionSetLevel.APX, "x64-APX")]
+        [TestCase(Platform.win64, 0, InstructionSetLevel.x64_APX, "x64-APX")]
         [TestCase(Platform.win64, ProcessorArchitecture.arm64, 0, "ARM64")]
         [TestCase(Platform.win32, 0, 0, "")]
         [TestCase(Platform.linux, 0, 0, "")]
@@ -329,7 +329,7 @@ namespace Sharpmake.UnitTests
         public void Resolver_TargetInstructionSetLevel_ResolvesToLevelToken()
         {
             var resolver = new Resolver();
-            resolver.SetParameter("target", T(Platform.win64, 0, InstructionSetLevel.APX));
+            resolver.SetParameter("target", T(Platform.win64, 0, InstructionSetLevel.x64_APX));
 
             Assert.That(resolver.Resolve("[target.InstructionSetLevel]"), Is.EqualTo("APX"));
         }
@@ -348,7 +348,7 @@ namespace Sharpmake.UnitTests
         }
 
         [TestCase(0, 0, "Release")]
-        [TestCase(0, InstructionSetLevel.APX, "Release APX")]
+        [TestCase(0, InstructionSetLevel.x64_APX, "Release APX")]
         [TestCase(ProcessorArchitecture.arm64, 0, "Release")]
         public void ProjectConfigurationName_AddsSuffixOnlyWhenSharingTheVsPlatform(ProcessorArchitecture arch, InstructionSetLevel level, string expected)
         {
@@ -410,7 +410,7 @@ namespace Sharpmake.UnitTests
         [Test]
         public void DefaultTargetPath_Apx_HasNoSpace()
         {
-            string path = Normalized(ConfOf(0, InstructionSetLevel.APX).TargetPath);
+            string path = Normalized(ConfOf(0, InstructionSetLevel.x64_APX).TargetPath);
 
             Assert.That(path, Does.EndWith("/output/Win64APX/Release").IgnoreCase);
             Assert.That(path.Substring(path.IndexOf("/output/")), Does.Not.Contain(" "));
@@ -419,7 +419,7 @@ namespace Sharpmake.UnitTests
         [Test]
         public void DefaultIntermediatePath_Apx_HasNoSpace()
         {
-            Assert.That(Normalized(ConfOf(0, InstructionSetLevel.APX).IntermediatePath), Does.EndWith("/obj/Win64APX/Release").IgnoreCase);
+            Assert.That(Normalized(ConfOf(0, InstructionSetLevel.x64_APX).IntermediatePath), Does.EndWith("/obj/Win64APX/Release").IgnoreCase);
         }
 
         private string ShortNameOf(ProcessorArchitecture arch, InstructionSetLevel level)
@@ -440,7 +440,7 @@ namespace Sharpmake.UnitTests
             var names = new[]
             {
                 ShortNameOf(0, 0),
-                ShortNameOf(0, InstructionSetLevel.APX),
+                ShortNameOf(0, InstructionSetLevel.x64_APX),
                 ShortNameOf(ProcessorArchitecture.arm64, 0),
             };
 
@@ -451,7 +451,7 @@ namespace Sharpmake.UnitTests
         [Test]
         public void ExplicitTargetPath_IsNeverChanged()
         {
-            var conf = ConfOf(ProcessorArchitecture.x64, InstructionSetLevel.APX, Optimization.Retail);
+            var conf = ConfOf(ProcessorArchitecture.x64, InstructionSetLevel.x64_APX, Optimization.Retail);
 
             Assert.That(Normalized(conf.TargetPath), Does.EndWith("/custom out/Retail APX").IgnoreCase);
         }
@@ -482,10 +482,10 @@ namespace Sharpmake.UnitTests
                 {
                     SourceRootPath = Directory.GetCurrentDirectory() + "/[project.Name]";
                     AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release));
-                    AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.APX });
+                    AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.x64_APX });
                     AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
                     // explicit architecture + APX, with a user-set path
-                    AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Retail) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.APX });
+                    AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Retail) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.x64_APX });
                 }
 
                 [Configure(Optimization.Retail)]

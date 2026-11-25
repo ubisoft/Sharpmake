@@ -326,7 +326,7 @@ namespace Sharpmake
     public enum InstructionSetLevel
     {
         Baseline = 1 << 0,
-        APX = 1 << 1,
+        x64_APX = 1 << 1,
     }
 
     public enum KitsRootEnum

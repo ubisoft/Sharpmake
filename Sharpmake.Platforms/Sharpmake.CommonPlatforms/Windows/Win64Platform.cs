@@ -39,7 +39,7 @@ namespace Sharpmake
             {
                 bool isApx = target != null
                     && target.TryGetFragment(out Platform platform) && platform == Platform.win64
-                    && Util.GetInstructionSetLevel(target) == InstructionSetLevel.APX;
+                    && Util.GetInstructionSetLevel(target) == InstructionSetLevel.x64_APX;
                 return isApx ? "x64-APX" : GetToolchainPlatformString(target);
             }
             public override ProcessorArchitecture DefaultProcessorArchitecture => ProcessorArchitecture.x64;
@@ -48,7 +48,7 @@ namespace Sharpmake
             public override InstructionSetLevel GetSupportedInstructionSetLevels(ProcessorArchitecture architecture)
             {
                 return architecture == ProcessorArchitecture.x64
-                    ? InstructionSetLevel.Baseline | InstructionSetLevel.APX
+                    ? InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX
                     : InstructionSetLevel.Baseline;
             }
 

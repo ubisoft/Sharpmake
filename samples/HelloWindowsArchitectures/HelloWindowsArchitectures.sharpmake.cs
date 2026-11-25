@@ -18,7 +18,7 @@ namespace HelloWindowsArchitectures
             Name = "HelloWindowsArchitectures";
             SourceRootPath = @"[project.SharpmakeCsPath]\codebase";
 
-            // A mask is expanded in one target per value. Baseline | APX gives two x64 targets.
+            // A mask is expanded in one target per value. Baseline | x64_APX gives two x64 targets.
             AddTargets(new Target(
                 Platform.win64,
                 DevEnv.vs2026,
@@ -26,7 +26,7 @@ namespace HelloWindowsArchitectures
             )
             {
                 ProcessorArchitecture = ProcessorArchitecture.x64,
-                InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX,
+                InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX,
             });
 
             // arm64 has no instruction set level for now, and APX is not valid there: use a separate call.
@@ -66,7 +66,7 @@ namespace HelloWindowsArchitectures
             )
             {
                 ProcessorArchitecture = ProcessorArchitecture.x64,
-                InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX,
+                InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX,
             });
 
             AddTargets(new Target(

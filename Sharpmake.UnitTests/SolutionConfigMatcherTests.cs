@@ -124,7 +124,7 @@ namespace Sharpmake.UnitTests
         public void MissingProjectFallsBackToConfigurationWithSameArchitecture()
         {
             Solution solution = GetSolution<ArchitectureSolution>();
-            Solution.Configuration apxConfiguration = solution.Configurations.Single(c => Util.GetInstructionSetLevel(c.Target) == InstructionSetLevel.APX);
+            Solution.Configuration apxConfiguration = solution.Configurations.Single(c => Util.GetInstructionSetLevel(c.Target) == InstructionSetLevel.x64_APX);
             Solution.ResolvedProject resolvedProject = solution.GetResolvedProjects(solution.Configurations, out _).Single(p => p.Project.GetType() == typeof(ArchitectureLib));
 
             var match = SolutionConfigMatcher.Match(solution, apxConfiguration, resolvedProject);
@@ -496,14 +496,14 @@ namespace Sharpmake.UnitTests
         {
             public ArchitectureSolution()
             {
-                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX });
+                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX });
                 AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
             }
 
             [Configure]
             public void ConfigureAll(Configuration conf, Target target)
             {
-                if (target.InstructionSetLevel == InstructionSetLevel.APX)
+                if (target.InstructionSetLevel == InstructionSetLevel.x64_APX)
                     return;
 
                 conf.AddProject<ArchitectureLib>(target);
@@ -517,7 +517,7 @@ namespace Sharpmake.UnitTests
         {
             protected ArchitectureTargetsSolutionBase()
             {
-                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX });
+                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX });
                 AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
             }
         }
