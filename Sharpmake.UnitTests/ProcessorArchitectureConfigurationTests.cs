@@ -52,7 +52,7 @@ namespace Sharpmake.UnitTests
             var projects = new[] { typeof(ProcessorArchitectureProjects.Masks.Win32Win64ApxMaskProject) };
 
             var ex = Assert.Throws<Error>(() => GenerateAndBuildProjects(projects));
-            Assert.That(ex.Message, Does.Contain("instruction set level APX"));
+            Assert.That(ex.Message, Does.Contain("instruction set level x64_APX"));
             Assert.That(ex.Message, Does.Contain("AddTargets"));
             Assert.That(ex.Message, Does.Contain("ProcessorArchitectureConfigurationTests.cs"));
             Assert.That(ex.Message, Does.Contain("win32, win64"), "the mask is shown");
@@ -127,7 +127,7 @@ namespace Sharpmake.UnitTests
                 {
                     SourceRootPath = Directory.GetCurrentDirectory() + "/[project.Name]";
                     // the win32 part of the mask is not a valid combination
-                    AddTargets(new Target(Platform.win32 | Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.APX });
+                    AddTargets(new Target(Platform.win32 | Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.x64_APX });
                 }
             }
         }
@@ -140,7 +140,7 @@ namespace Sharpmake.UnitTests
                 public CSharpApxProject()
                 {
                     SourceRootPath = Directory.GetCurrentDirectory() + "/[project.Name]";
-                    AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.APX });
+                    AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.x64_APX });
                 }
             }
         }
@@ -157,7 +157,7 @@ namespace Sharpmake.UnitTests
                     // default architecture, no level
                     AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release));
                     // x64 with APX
-                    AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.APX });
+                    AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.x64_APX });
                     // arm64
                     AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
                 }

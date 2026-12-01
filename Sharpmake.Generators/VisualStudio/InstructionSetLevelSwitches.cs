@@ -24,7 +24,7 @@ namespace Sharpmake.Generators.VisualStudio
         // clangVersion is only evaluated when a clang-cl build needs it.
         public static void VerifyToolchain(ITarget target, Options.Vc.General.PlatformToolset toolset, bool usesClangCl, Func<string> clangVersion)
         {
-            if (Util.GetInstructionSetLevel(target) != InstructionSetLevel.APX)
+            if (Util.GetInstructionSetLevel(target) != InstructionSetLevel.x64_APX)
                 return;
 
             if (toolset == Options.Vc.General.PlatformToolset.Default)
@@ -57,7 +57,7 @@ namespace Sharpmake.Generators.VisualStudio
         // The architecture the level needs is checked when the target is validated (Util.VerifyProcessorArchitectureAndLevel).
         public static string GetCompilerSwitch(ITarget target, CompilerDriver driver)
         {
-            if (Util.GetInstructionSetLevel(target) != InstructionSetLevel.APX)
+            if (Util.GetInstructionSetLevel(target) != InstructionSetLevel.x64_APX)
                 return null;
 
             switch (driver)

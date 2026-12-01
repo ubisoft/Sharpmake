@@ -1268,7 +1268,7 @@ namespace Sharpmake
     public enum InstructionSetLevel
     {
         Baseline = 1,
-        APX = 2,
+        x64_APX = 2,
     }
     [System.Serializable]
     public class InternalError : System.Exception

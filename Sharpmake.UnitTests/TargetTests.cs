@@ -172,10 +172,10 @@ namespace Sharpmake.UnitTests
         [Test]
         public void Initializer_WithArchitectureAndLevel_SetsFragments()
         {
-            var target = new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.APX };
+            var target = new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.x64_APX };
 
             Assert.That(target.GetFragment<ProcessorArchitecture>(), Is.EqualTo(ProcessorArchitecture.x64));
-            Assert.That(target.GetFragment<InstructionSetLevel>(), Is.EqualTo(InstructionSetLevel.APX));
+            Assert.That(target.GetFragment<InstructionSetLevel>(), Is.EqualTo(InstructionSetLevel.x64_APX));
         }
 
         [Test]
@@ -192,7 +192,7 @@ namespace Sharpmake.UnitTests
         {
             var baseline = new Target(Platform.win64, DevEnv.vs2026, Optimization.Release);
             var arm64 = new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 };
-            var apx = new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.APX };
+            var apx = new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.x64_APX };
 
             var strings = new[] { baseline.GetTargetString(), arm64.GetTargetString(), apx.GetTargetString() };
             Assert.That(strings, Is.Unique);
@@ -201,12 +201,12 @@ namespace Sharpmake.UnitTests
         [Test]
         public void Clone_PreservesArchitectureAndLevel()
         {
-            var target = new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.APX };
+            var target = new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.x64_APX };
 
             var clone = (Target)target.Clone();
 
             Assert.That(clone.ProcessorArchitecture, Is.EqualTo(ProcessorArchitecture.x64));
-            Assert.That(clone.InstructionSetLevel, Is.EqualTo(InstructionSetLevel.APX));
+            Assert.That(clone.InstructionSetLevel, Is.EqualTo(InstructionSetLevel.x64_APX));
         }
 
         [Test]
@@ -224,11 +224,11 @@ namespace Sharpmake.UnitTests
         public void Targets_LevelMask_ExpandsToOneTargetPerValue()
         {
             var targets = new Targets(typeof(Target),
-                new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX });
+                new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX });
 
             Assert.That(targets.TargetObjects.Count(), Is.EqualTo(2));
             Assert.That(targets.TargetObjects.Select(t => ((Target)t).InstructionSetLevel),
-                Is.EquivalentTo(new[] { InstructionSetLevel.Baseline, InstructionSetLevel.APX }));
+                Is.EquivalentTo(new[] { InstructionSetLevel.Baseline, InstructionSetLevel.x64_APX }));
         }
 
         [Test]

@@ -219,7 +219,7 @@ namespace Sharpmake.UnitTests
             public BffArchitectureProject()
             {
                 SourceRootPath = Directory.GetCurrentDirectory() + "/[project.Name]";
-                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX });
+                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX });
                 AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
             }
 
@@ -237,7 +237,7 @@ namespace Sharpmake.UnitTests
         {
             public BffArchitectureSolution()
             {
-                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX });
+                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX });
                 AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
             }
 
@@ -258,7 +258,7 @@ namespace Sharpmake.UnitTests
             public ApxSwitchProject()
             {
                 SourceRootPath = Directory.GetCurrentDirectory() + "/[project.Name]";
-                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Debug | Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.APX });
+                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Debug | Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.x64_APX });
                 AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Retail) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline });
             }
 
@@ -280,7 +280,7 @@ namespace Sharpmake.UnitTests
             public ArchitectureOutputProject()
             {
                 SourceRootPath = Directory.GetCurrentDirectory() + "/[project.Name]";
-                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX });
+                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX });
                 AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
             }
 
@@ -297,7 +297,7 @@ namespace Sharpmake.UnitTests
         {
             public ArchitectureOutputSolution()
             {
-                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX });
+                AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX });
                 AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
             }
 

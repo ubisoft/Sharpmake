@@ -17,12 +17,12 @@ If you are an *authorized developer* outside of Ubisoft and would like to try Sh
 `Platform` says which operating system or console a target is for. Two other target fragments refine it:
 
 - `ProcessorArchitecture`: `x86`, `x64` or `arm64`.
-- `InstructionSetLevel`: `Baseline` or `APX`. A level is the instruction set tier an executable requires, so each level is built as its own executable.
+- `InstructionSetLevel`: `Baseline` or `x64_APX`. A level is the instruction set tier an executable requires, so each level is built as its own executable.
 
-Leaving a fragment at 0 means "the default of the platform", so existing definitions are unchanged: `Platform.win64` is x64 with the Baseline level. A mask (`ProcessorArchitecture.x64 | ProcessorArchitecture.arm64`, `InstructionSetLevel.Baseline | InstructionSetLevel.APX`) in `AddTargets` expands to one target per value. An expansion that contains an invalid combination is an error that names the `AddTargets` call; split it into several calls.
+Leaving a fragment at 0 means "the default of the platform", so existing definitions are unchanged: `Platform.win64` is x64 with the Baseline level. A mask (`ProcessorArchitecture.x64 | ProcessorArchitecture.arm64`, `InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX`) in `AddTargets` expands to one target per value. An expansion that contains an invalid combination is an error that names the `AddTargets` call; split it into several calls.
 
 ```csharp
-    AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Debug | Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.APX });
+    AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Debug | Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.x64, InstructionSetLevel = InstructionSetLevel.Baseline | InstructionSetLevel.x64_APX });
     AddTargets(new Target(Platform.win64, DevEnv.vs2026, Optimization.Debug | Optimization.Release) { ProcessorArchitecture = ProcessorArchitecture.arm64 });
 ```
 
@@ -35,7 +35,7 @@ An explicit architecture or level that the platform does not support is an error
 | Platform | Architectures (default first) | Levels |
 |---|---|---|
 | win32 | x86 | Baseline |
-| win64 | x64, arm64 | x64: Baseline, APX. arm64: Baseline |
+| win64 | x64, arm64 | x64: Baseline, x64_APX. arm64: Baseline |
 | linux | x64 | Baseline |
 | Durango, Orbis, Scarlett, Prospero | x64 (fixed) | Baseline |
 | Nx, Ounce | arm64 (fixed) | Baseline |

@@ -18,7 +18,7 @@ namespace Sharpmake.UnitTests
         [TestCase("ClangGnu", "-mapxf")]
         public void ApxTarget_EmitsTheSwitchOfTheDriver(string driverName, string expected)
         {
-            var target = T(0, InstructionSetLevel.APX);
+            var target = T(0, InstructionSetLevel.x64_APX);
             var driver = System.Enum.Parse<CompilerDriver>(driverName);
 
             Assert.That(InstructionSetLevelSwitches.GetCompilerSwitch(target, driver), Is.EqualTo(expected));
@@ -39,7 +39,7 @@ namespace Sharpmake.UnitTests
         [TestCase(Options.Vc.General.PlatformToolset.v145)]
         public void ApxTarget_WithTheVs2026Toolset_IsValid(Options.Vc.General.PlatformToolset toolset)
         {
-            Assert.DoesNotThrow(() => InstructionSetLevelSwitches.VerifyToolchain(T(0, InstructionSetLevel.APX), toolset, false, NoClang));
+            Assert.DoesNotThrow(() => InstructionSetLevelSwitches.VerifyToolchain(T(0, InstructionSetLevel.x64_APX), toolset, false, NoClang));
         }
 
         [TestCase(Options.Vc.General.PlatformToolset.v143)]
@@ -47,7 +47,7 @@ namespace Sharpmake.UnitTests
         [TestCase(Options.Vc.General.PlatformToolset.v140_xp)]
         public void ApxTarget_WithAnOlderToolset_IsAnError(Options.Vc.General.PlatformToolset toolset)
         {
-            var ex = Assert.Throws<Error>(() => InstructionSetLevelSwitches.VerifyToolchain(T(0, InstructionSetLevel.APX), toolset, false, NoClang));
+            var ex = Assert.Throws<Error>(() => InstructionSetLevelSwitches.VerifyToolchain(T(0, InstructionSetLevel.x64_APX), toolset, false, NoClang));
             Assert.That(ex.Message, Does.Contain("APX"));
             Assert.That(ex.Message, Does.Contain(toolset.ToString()));
         }
@@ -64,14 +64,14 @@ namespace Sharpmake.UnitTests
         [TestCase("23.0.1")]
         public void ApxTarget_WithClang22OrNewer_IsValid(string version)
         {
-            Assert.DoesNotThrow(() => InstructionSetLevelSwitches.VerifyToolchain(T(0, InstructionSetLevel.APX), Options.Vc.General.PlatformToolset.ClangCL, true, () => version));
+            Assert.DoesNotThrow(() => InstructionSetLevelSwitches.VerifyToolchain(T(0, InstructionSetLevel.x64_APX), Options.Vc.General.PlatformToolset.ClangCL, true, () => version));
         }
 
         [TestCase("21.1.8")]
         [TestCase("7.0.0")]
         public void ApxTarget_WithAnOlderClang_IsAnError(string version)
         {
-            var ex = Assert.Throws<Error>(() => InstructionSetLevelSwitches.VerifyToolchain(T(0, InstructionSetLevel.APX), Options.Vc.General.PlatformToolset.LLVM, true, () => version));
+            var ex = Assert.Throws<Error>(() => InstructionSetLevelSwitches.VerifyToolchain(T(0, InstructionSetLevel.x64_APX), Options.Vc.General.PlatformToolset.LLVM, true, () => version));
             Assert.That(ex.Message, Does.Contain(version));
             Assert.That(ex.Message, Does.Contain("22"));
         }
@@ -80,7 +80,7 @@ namespace Sharpmake.UnitTests
         public void ApxTarget_WithClangToolsetButMicrosoftCompiler_DoesNotNeedAClangVersion()
         {
             // UseClangCl.Disable builds with cl.exe
-            Assert.DoesNotThrow(() => InstructionSetLevelSwitches.VerifyToolchain(T(0, InstructionSetLevel.APX), Options.Vc.General.PlatformToolset.LLVM, false, NoClang));
+            Assert.DoesNotThrow(() => InstructionSetLevelSwitches.VerifyToolchain(T(0, InstructionSetLevel.x64_APX), Options.Vc.General.PlatformToolset.LLVM, false, NoClang));
         }
     }
 }

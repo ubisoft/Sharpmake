@@ -18,7 +18,7 @@ namespace Sharpmake
         {
             switch (level)
             {
-                case InstructionSetLevel.APX: return "APX";
+                case InstructionSetLevel.x64_APX: return "APX";
                 default: return "";
             }
         }
@@ -45,7 +45,7 @@ namespace Sharpmake
             switch (level)
             {
                 case InstructionSetLevel.Baseline: return AllArchitectures;
-                case InstructionSetLevel.APX: return ProcessorArchitecture.x64;
+                case InstructionSetLevel.x64_APX: return ProcessorArchitecture.x64;
                 default: return 0;
             }
         }
@@ -55,7 +55,7 @@ namespace Sharpmake
         {
             switch (level)
             {
-                case InstructionSetLevel.APX: return DevEnv.vs2026;
+                case InstructionSetLevel.x64_APX: return DevEnv.vs2026;
                 default: return 0;
             }
         }

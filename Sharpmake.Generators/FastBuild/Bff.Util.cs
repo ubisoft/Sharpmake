@@ -526,6 +526,19 @@ namespace Sharpmake.Generators.FastBuild
                     fragmentString += "_" + SanitizeForUnityName(Util.GetSimplePlatformString(platformEnum)).ToLower();
                 }
             }
+            else if (typedFragment is InstructionSetLevel levelFragment)
+            {
+                // Named by the token of each level, not by the enum value name: the name of a level carries its
+                // architecture (x64_APX), which the architecture fragment already names ("x64_APX", not "x64_x64_APX")
+                foreach (InstructionSetLevel level in Enum.GetValues(typeof(InstructionSetLevel)))
+                {
+                    if (!levelFragment.HasFlag(level))
+                        continue;
+
+                    string token = InstructionSetLevelInfo.GetNameToken(level);
+                    fragmentString += "_" + SanitizeForUnityName(token.Length != 0 ? token : level.ToString());
+                }
+            }
             else
             {
                 fragmentString += "_" + SanitizeForUnityName(typedFragment.ToString());
