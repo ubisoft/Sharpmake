@@ -356,6 +356,10 @@ namespace Sharpmake.Generators.VisualStudio
                 }
             }
 
+            // Folders declared here must not be declared a second time when walking the ExtraItems folder chains below,
+            // otherwise the same GUID gets two Project() entries and VS shows empty or "Name (2)" folders.
+            var preexistingFolders = new HashSet<SolutionFolder>(_folderTree.AllFolders);
+
             // Write extra solution items.
             // A nested ExtraItems key (e.g. "Docs/Plugins/MyPlugin") also needs its intermediate folders
             // (Docs, Plugins) emitted as ProjectFolder entries, otherwise NestedProjects references a GUID
@@ -375,6 +379,10 @@ namespace Sharpmake.Generators.VisualStudio
                 foreach (SolutionFolder folder in chain)
                 {
                     if (!writtenFolders.Add(folder))
+                        continue;
+
+                    // Already declared by the folder tree pass; only the leaf is (re)written since it carries the items.
+                    if (folder != leaf && preexistingFolders.Contains(folder))
                         continue;
 
                     using (fileGenerator.Declare("folderName", folder.Name))
