@@ -358,7 +358,7 @@ namespace Sharpmake.Generators.FastBuild
                 foreach (var unitySection in unities)
                 {
                     var configurations = unitySection.Value;
-                    var unityFragments = configurations.Select(x => x.Target.GetFragmentsValue()).ToList();
+                    var unityFragments = configurations.Select(x => x.Target.GetEffectiveFragmentsValue()).ToList();
 
                     // get the fragment info from the first configuration target,
                     // which works as they all share the same Target type
@@ -420,7 +420,8 @@ namespace Sharpmake.Generators.FastBuild
             // Override to name unities from other values than the ones of the target, without modifying the target.
             protected virtual int[] GetFragmentsValue(Project.Configuration conf)
             {
-                return conf.Target.GetFragmentsValue();
+                // An unset architecture or level is replaced by the platform default
+                return conf.Target.GetEffectiveFragmentsValue();
             }
 
             public void ResolveUnities(Project project, string projectPath, ref Dictionary<Unity, List<Project.Configuration>> unities)
@@ -436,18 +437,18 @@ namespace Sharpmake.Generators.FastBuild
                     var unity = unitySection.Key;
                     var configurations = unitySection.Value;
 
-                    var fragmentValuesPerConfig = configurations.Select(GetFragmentsValue).ToList();
-                    var unityFragments = GetMergedFragments(fragmentValuesPerConfig);
-
                     // get the fragment info from the first configuration target,
                     // which works as they all share the same Target type
                     if (fragmentsInfos == null)
                         fragmentsInfos = new List<FieldInfo>(configurations.First().Target.GetFragmentFieldInfo());
 
+                    var fragmentValuesPerConfig = configurations.Select(conf => ZeroDefaultFragments(GetFragmentsValue(conf), fragmentsInfos, conf.Target)).ToList();
+                    var unityFragments = GetMergedFragments(fragmentValuesPerConfig);
+
                     string fragmentString = string.Empty;
                     for (int i = 0; i < unityFragments.Length; ++i)
                     {
-                        // Unset architecture/level mean "platform default": they must not alter the
+                        // An unset architecture/level means "platform default": it must not alter the
                         // hash, so that targets that don't use them keep the same unity names.
                         if (unityFragments[i] == 0 && IsDefaultOmittedFragment(fragmentsInfos[i].FieldType))
                             continue;
@@ -465,6 +466,21 @@ namespace Sharpmake.Generators.FastBuild
         private static bool IsDefaultOmittedFragment(Type fragmentType)
         {
             return fragmentType == typeof(ProcessorArchitecture) || fragmentType == typeof(InstructionSetLevel);
+        }
+
+        // Sets to 0 (unset) the architecture and the level of a configuration that are the defaults of its own platform,
+        // whether they were left unset or written out, so that the configurations of a unity merge on equal terms.
+        private static int[] ZeroDefaultFragments(int[] fragments, IReadOnlyList<FieldInfo> fragmentsInfos, ITarget target)
+        {
+            for (int i = 0; i < fragments.Length; ++i)
+            {
+                if (IsDefaultOmittedFragment(fragmentsInfos[i].FieldType) &&
+                    Util.IsOmittedAsDefault(target, Enum.ToObject(fragmentsInfos[i].FieldType, fragments[i])))
+                {
+                    fragments[i] = 0;
+                }
+            }
+            return fragments;
         }
 
         // True if the fragment is the Baseline level, which the target string leaves out
@@ -575,7 +591,7 @@ namespace Sharpmake.Generators.FastBuild
 
         private static int[] GetMergedFragmentValuesAcrossConfigurations(IEnumerable<Project.Configuration> configurations)
         {
-            var fragments = configurations.Select(x => x.Target.GetFragmentsValue()).ToList();
+            var fragments = configurations.Select(x => x.Target.GetEffectiveFragmentsValue()).ToList();
             var merged = GetMergedFragments(fragments);
 
             return merged;
