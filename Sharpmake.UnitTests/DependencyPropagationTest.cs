@@ -24,7 +24,7 @@ namespace Sharpmake.UnitTests
             Assert.That(project, Is.Not.Null);
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(0));
                 Assert.That(conf.DependenciesIncludePaths.Count, Is.EqualTo(0));
                 Assert.That(conf.DependenciesLibraryPaths.Count, Is.EqualTo(0));
                 Assert.That(conf.DependenciesLibraryFiles.Count, Is.EqualTo(0));
@@ -38,9 +38,9 @@ namespace Sharpmake.UnitTests
             Assert.That(project, Is.Not.Null);
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(0));
 
                 Assert.That(conf.DependenciesIncludePaths.Count, Is.EqualTo(1));
                 Assert.That(conf.DependenciesLibraryPaths.Count, Is.EqualTo(1));
@@ -61,9 +61,9 @@ namespace Sharpmake.UnitTests
             Assert.That(project, Is.Not.Null);
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(0));
 
                 Assert.That(conf.DependenciesIncludePaths.Count, Is.EqualTo(1));
                 Assert.That(conf.DependenciesLibraryPaths.Count, Is.EqualTo(0));
@@ -82,9 +82,9 @@ namespace Sharpmake.UnitTests
             Assert.That(project, Is.Not.Null);
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(1));
 
                 Assert.That(conf.DependenciesIncludePaths.Count, Is.EqualTo(2));
                 Assert.That(conf.DependenciesLibraryPaths.Count, Is.EqualTo(2));
@@ -109,9 +109,9 @@ namespace Sharpmake.UnitTests
             Assert.That(project, Is.Not.Null);
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(0));
 
                 Assert.That(conf.DependenciesIncludePaths.Count, Is.EqualTo(2));
                 Assert.That(conf.DependenciesLibraryPaths.Count, Is.EqualTo(2));
@@ -136,9 +136,9 @@ namespace Sharpmake.UnitTests
             Assert.That(project, Is.Not.Null);
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.DependenciesIncludePaths.Count, Is.EqualTo(2));
                 Assert.That(conf.DependenciesLibraryPaths.Count, Is.EqualTo(2));
@@ -163,9 +163,9 @@ namespace Sharpmake.UnitTests
             Assert.That(project, Is.Not.Null);
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(0));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
@@ -193,9 +193,9 @@ namespace Sharpmake.UnitTests
             Assert.That(project, Is.Not.Null);
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
@@ -225,9 +225,9 @@ namespace Sharpmake.UnitTests
             Assert.That(project, Is.Not.Null);
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
@@ -248,9 +248,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(3));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(3));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.InheritOnePrivateDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
@@ -282,11 +282,11 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(3));
 
                 // this is where ProjectA and ProjectB differ
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.InheritOnePrivateDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
@@ -318,11 +318,11 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(3));
 
                 // this is where ProjectA and ProjectB differ
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(1));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.InheritPublicFromPrivateDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePrivateDependencyProject)), Is.True);
@@ -353,9 +353,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(3));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(3));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.InheritOnePublicDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
@@ -387,9 +387,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(0));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject2)), Is.True);
@@ -417,9 +417,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject2)), Is.True);
@@ -447,9 +447,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(3));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(3));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectDLLPrivate)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
@@ -475,9 +475,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(3));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(3));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectDLLPrivate)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
@@ -503,9 +503,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(3));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectDLLPrivate)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
@@ -531,9 +531,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(4));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(4));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(3));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectDLLPrivateDLL)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectDLLPrivate)), Is.True);
@@ -560,9 +560,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(4));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(4));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(4));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(4));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(0));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectDLLPublicDLL)), Is.True);
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectDLLPublic)), Is.True);
@@ -596,9 +596,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(1));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectExported)), Is.True);
 
@@ -622,9 +622,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectPrivateDependOnExported)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectExported)), Is.True);
@@ -651,9 +651,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(0));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectPublicDependOnExported)), Is.True);
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectExported)), Is.True);
@@ -681,9 +681,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(4));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(4));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectPublicDependOnExported)), Is.True);
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectExported)), Is.True);
@@ -718,9 +718,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(0));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
@@ -748,9 +748,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(5));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(5));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(5));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(5));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectDLLPrivate)), Is.True);
@@ -787,9 +787,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(4));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(4));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(4));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(4));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.AProjectDLL)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectDLLPublic)), Is.True);
@@ -821,9 +821,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(4));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(4));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
@@ -848,9 +848,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(5));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(5));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(5));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(5));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectComplexDllInheritance)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
@@ -880,9 +880,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(5));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(4));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(5));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(4));
 
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject2)), Is.True);
 
@@ -916,9 +916,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyProject1)), Is.True);
@@ -937,9 +937,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(3));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(3));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.ProjectOnlyBuildOrder)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
@@ -965,9 +965,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(3));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(3));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.InheritPrivateFromPrivateDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePrivateDependencyProject)), Is.True);
@@ -997,9 +997,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(3));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(3));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(3));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePublicDependencyProject)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.OnePrivateDependencyProject)), Is.True);
@@ -1027,9 +1027,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(1));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(1));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(1));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyDLLProject)), Is.True);
                 Assert.That(conf.ResolvedPublicDependencies.ContainsProjectType(typeof(SharpmakeProjects.LibDependOnDLLProject)), Is.True);
@@ -1056,9 +1056,9 @@ namespace Sharpmake.UnitTests
 
             foreach (var conf in project.Configurations)
             {
-                Assert.That<int>(conf.ResolvedDependencies.Count, Is.EqualTo(2));
-                Assert.That<int>(conf.ResolvedPublicDependencies.Count, Is.EqualTo(0));
-                Assert.That<int>(conf.ResolvedPrivateDependencies.Count, Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedDependencies.Count(), Is.EqualTo(2));
+                Assert.That<int>(conf.ResolvedPublicDependencies.Count(), Is.EqualTo(0));
+                Assert.That<int>(conf.ResolvedPrivateDependencies.Count(), Is.EqualTo(2));
 
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.NoDependencyDLLProject)), Is.True);
                 Assert.That(conf.ResolvedPrivateDependencies.ContainsProjectType(typeof(SharpmakeProjects.LibDependOnDLLProject)), Is.True);
