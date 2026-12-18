@@ -383,6 +383,10 @@ namespace Sharpmake.Generators.VisualStudio
                 @"      <CompileAs Condition=""'$(Configuration)|$(Platform)'=='[conf.Name]|[platformName]'"">CompileAsC</CompileAs>
 ";
 
+                internal const string ProjectFilesSourceAdditionalOptions =
+                @"      <AdditionalOptions Condition=""'$(Configuration)|$(Platform)'=='[conf.Name]|[platformName]'"">[additionalOptionsForC]</AdditionalOptions>
+";
+
                 internal const string ProjectFilesSourceCompileAsCPP =
                 @"      <CompileAs Condition=""'$(Configuration)|$(Platform)'=='[conf.Name]|[platformName]'"">CompileAsCPP</CompileAs>
 ";

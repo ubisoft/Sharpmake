@@ -220,6 +220,22 @@ namespace Sharpmake.Generators.VisualStudio
             return steps;
         }
 
+        /// <summary>
+        /// Returns the complete per-file AdditionalOptions to write for a file compiled as C, or null when
+        /// the file keeps the project-wide options (not a C file, or no platform hook, or nothing to override).
+        /// </summary>
+        internal static string GetAdditionalOptionsForCFile(string fileExtension, bool isCompileAsCFile, ICPlatformAdditionalOptionsVcxproj platform, IGenerationContext context)
+        {
+            if (platform == null)
+                return null;
+
+            if (!isCompileAsCFile && !string.Equals(fileExtension, ".c", StringComparison.OrdinalIgnoreCase))
+                return null;
+
+            string options = platform.GetAdditionalOptionsForC(context);
+            return string.IsNullOrEmpty(options) ? null : options;
+        }
+
         private static string GetVCTargetsPathOverride(DevEnv devEnv)
         {
             switch (devEnv)
@@ -1696,7 +1712,14 @@ namespace Sharpmake.Generators.VisualStudio
 
                             bool hasExceptionSetting = !string.IsNullOrEmpty(exceptionSetting);
 
+                            string additionalOptionsForC = isResource || isExcludeFromBuild || conf.IsFastBuild ? null : GetAdditionalOptionsForCFile(
+                                file.FileExtension,
+                                isCompileAsCFile,
+                                PlatformRegistry.Query<ICPlatformAdditionalOptionsVcxproj>(conf.Platform),
+                                context);
+
                             haveFileOptions = haveFileOptions ||
+                                              additionalOptionsForC != null ||
                                               isExcludeFromBuild ||
                                               isPrecompSource ||
                                               (isDontUsePrecomp && hasPrecomp) ||
@@ -1755,6 +1778,12 @@ namespace Sharpmake.Generators.VisualStudio
                                         if (isCompileAsNonCLRFile)
                                         {
                                             fileGenerator.Write(Template.Project.ProjectFilesSourceDoNotCompileAsCLR);
+                                        }
+
+                                        if (additionalOptionsForC != null)
+                                        {
+                                            using (fileGenerator.Declare("additionalOptionsForC", additionalOptionsForC))
+                                                fileGenerator.Write(Template.Project.ProjectFilesSourceAdditionalOptions);
                                         }
 
                                         bool writeVanillaForcedInclude = false;
