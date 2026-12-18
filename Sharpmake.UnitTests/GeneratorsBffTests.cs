@@ -402,5 +402,25 @@ namespace Sharpmake.UnitTests
 
             Assert.That(result, Is.EqualTo($"-I a'{Environment.NewLine}            + ' -I b"));
         }
+
+        [Test]
+        public void Unity_AdditionalSettings_DefaultsToRemoveLineTag()
+        {
+            Assert.That(new Bff.Unity().AdditionalSettings, Is.EqualTo(FileGeneratorUtilities.RemoveLineTag));
+        }
+
+        [Test]
+        public void Unity_AdditionalSettings_ParticipatesInEqualityAndHash()
+        {
+            var unity = new Bff.Unity { AdditionalSettings = ".Marker = 'a'" };
+            var sameUnity = new Bff.Unity { AdditionalSettings = ".Marker = 'a'" };
+            var otherUnity = new Bff.Unity { AdditionalSettings = ".Marker = 'b'" };
+
+            Assert.That(unity, Is.EqualTo(sameUnity));
+            Assert.That(unity.GetHashCode(), Is.EqualTo(sameUnity.GetHashCode()));
+
+            Assert.That(unity, Is.Not.EqualTo(otherUnity));
+            Assert.That(unity.GetHashCode(), Is.Not.EqualTo(otherUnity.GetHashCode()));
+        }
     }
 }

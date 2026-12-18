@@ -899,6 +899,7 @@ namespace Sharpmake
         public static readonly System.Collections.Generic.IDictionary<string, string> AdditionalGlobalEnvironmentVariables;
         public static readonly System.Collections.Generic.IList<string> AdditionalGlobalSettings;
         public static readonly System.Collections.Generic.IDictionary<string, System.Collections.Generic.List<string>> AdditionalPropertyGroups;
+        public static System.Func<Sharpmake.Project.Configuration, System.Collections.Generic.IEnumerable<string>> AdditionalUnitySettings;
         public static string CachePath;
         public static string CachePluginDLLFilePath;
         public static Sharpmake.FastBuildSettings.CacheTypes CacheType;
