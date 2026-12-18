@@ -196,6 +196,14 @@ namespace Sharpmake
         public static readonly IDictionary<string, List<string>> AdditionalCompilerSettings = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>
+        /// Callback providing additional settings to add to the generated Unity nodes.
+        /// It is called for every configuration that generates a Unity node and returns the lines to write verbatim in it, or null/empty for none.
+        /// Sharpmake indents each returned line (4 spaces) to match the rest of the Unity node, so the lines should not include any leading whitespace.
+        /// The settings take part in the identity of the unity: configurations that get different settings do not share a Unity node.
+        /// </summary>
+        public static Func<Project.Configuration, IEnumerable<string>> AdditionalUnitySettings = null;
+
+        /// <summary>
         /// Additional Section referred by a compiler node, keyed by compiler name
         /// </summary>
         public static readonly IDictionary<string, string> AdditionalCompilerPropertyGroups = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

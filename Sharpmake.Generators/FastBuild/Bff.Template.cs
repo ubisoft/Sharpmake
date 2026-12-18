@@ -621,6 +621,7 @@ Unity( '[unityFile.UnityName]' )
     .UnityNumFiles                      =  [unityFile.UnityNumFiles]
     .UnityPCH                           = '[unityFile.UnityPCH]'
     .UseRelativePaths_Experimental      = [unityFile.UseRelativePaths]
+[unityFile.AdditionalSettings]
 }
 ";
 

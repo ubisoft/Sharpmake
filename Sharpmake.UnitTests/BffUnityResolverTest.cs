@@ -58,12 +58,12 @@ namespace Sharpmake.UnitTests
             var unityLogNames = GetProjectUnityLogNames();
 
             var expectedLogNames = new List<string> {
-                    "SimpleProject_vs2017_Debug : SimpleProject_unity_2C5E666F",   // Debug and Release have the same unity config, so hash is identical.
-                    "SimpleProject_vs2017_Release : SimpleProject_unity_2C5E666F",
-                    "SimpleProject_vs2017_Retail : SimpleProject_unity_2A6BF6F4",
-                    "SimpleProject_vs2019_Debug : SimpleProject_unity_9590105D",   // vs2019 values follow same pattern (debug == release),
-                    "SimpleProject_vs2019_Release : SimpleProject_unity_9590105D", // but different hash values because of different conf.FastBuildUnityUseRelativePaths from vs2017.
-                    "SimpleProject_vs2019_Retail : SimpleProject_unity_8B4A18D4",
+                    "SimpleProject_vs2017_Debug : SimpleProject_unity_E9E04959",   // Debug and Release have the same unity config, so hash is identical.
+                    "SimpleProject_vs2017_Release : SimpleProject_unity_E9E04959",
+                    "SimpleProject_vs2017_Retail : SimpleProject_unity_607DAFD2",
+                    "SimpleProject_vs2019_Debug : SimpleProject_unity_45833F0B",   // vs2019 values follow same pattern (debug == release),
+                    "SimpleProject_vs2019_Release : SimpleProject_unity_45833F0B", // but different hash values because of different conf.FastBuildUnityUseRelativePaths from vs2017.
+                    "SimpleProject_vs2019_Retail : SimpleProject_unity_FB6101E2",
                 };
             Assert.That(unityLogNames, Is.EqualTo(expectedLogNames));
         }
@@ -276,6 +276,7 @@ namespace Sharpmake.UnitTests
         {
             public string LogUnityName = null;
             public string LogUnityOutput = null; // path and pattern of the unity files
+            public string LogUnityAdditionalSettings = null;
         }
 
         public class UnityResolverLogger : Bff.IUnityResolver
@@ -301,6 +302,7 @@ namespace Sharpmake.UnitTests
                         Assert.That(unity.UnityName, Is.Not.Null);
                         conf.LogUnityName = unity.UnityName;
                         conf.LogUnityOutput = unity.UnityOutputPath + "/" + unity.UnityOutputPattern;
+                        conf.LogUnityAdditionalSettings = unity.AdditionalSettings;
                     }
                 }
             }

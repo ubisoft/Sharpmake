@@ -2356,6 +2356,11 @@ namespace Sharpmake.Generators.FastBuild
                 UnitySectionBucket = conf.FastBuildUnitySectionBucket,
             };
 
+            // Additional settings requested through FastBuildSettings. This is done before the deduplication below so that they are part of the unity's identity (hash/equals).
+            IEnumerable<string> additionalSettings = FastBuildSettings.AdditionalUnitySettings?.Invoke(conf);
+            if (additionalSettings is not null && additionalSettings.Any())
+                unityFile.AdditionalSettings = string.Join(Environment.NewLine, additionalSettings.Select(setting => "    " + setting));
+
             // _unities being a dictionary, a new entry will be created only
             // if the combination of options forming that unity was never seen before
             var confListForUnity = _unities.GetValueOrAdd(unityFile, new List<Project.Configuration>());

@@ -31,6 +31,7 @@ namespace Sharpmake.Generators.FastBuild
             public string UnityNumFiles = FileGeneratorUtilities.RemoveLineTag; // (optional) Number of Unity files to generate (default 1)
             public string UnityPCH = FileGeneratorUtilities.RemoveLineTag; // (optional) Precompiled Header file to add to generated Unity files
             public string UseRelativePaths = FileGeneratorUtilities.RemoveLineTag; // (optional) Use relative paths for generated Unity files
+            public string AdditionalSettings = FileGeneratorUtilities.RemoveLineTag; // (optional) Extra lines written verbatim in the Unity() section, see FastBuildSettings.AdditionalUnitySettings
             public Byte UnitySectionBucket = 0; // Internal sharpmake field used to force separate unity sections in certain cases.
             public const string DefaultUnityInputPatternExtension = ".cpp";
             public const string DefaultUnityOutputPatternExtension = "Unity*.cpp";
@@ -59,6 +60,7 @@ namespace Sharpmake.Generators.FastBuild
                     hash = hash * 23 + UnityNumFiles.GetDeterministicHashCode();
                     hash = hash * 23 + UnityPCH.GetDeterministicHashCode();
                     hash = hash * 23 + UseRelativePaths.GetDeterministicHashCode();
+                    hash = hash * 23 + AdditionalSettings.GetDeterministicHashCode();
                     hash = hash * 23 + UnitySectionBucket;
 
                     return hash;
@@ -96,6 +98,7 @@ namespace Sharpmake.Generators.FastBuild
                     && string.Equals(UnityNumFiles, unity.UnityNumFiles)
                     && string.Equals(UnityPCH, unity.UnityPCH)
                     && string.Equals(UseRelativePaths, unity.UseRelativePaths)
+                    && string.Equals(AdditionalSettings, unity.AdditionalSettings)
                     && UnitySectionBucket == unity.UnitySectionBucket;
             }
         }
