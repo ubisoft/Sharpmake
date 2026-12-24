@@ -497,10 +497,41 @@ namespace Sharpmake.UnitTests
                 new LineTestParse("  ...",             true),
                 new LineTestParse("  #else",           false),
                 new LineTestParse("  ...",             false),
-                new LineTestParse("  #endif",          false),
+                new LineTestParse("  #endif",          true),
+                new LineTestParse("...",               true),
                 new LineTestParse("#else",             false),
                 new LineTestParse("...",               false),
                 new LineTestParse("#endif",            true),
+            };
+
+            EvaluateLines(lines, defines);
+        }
+
+        [Test]
+        public void NestedConditionsKeepOuterStateTest()
+        {
+            const string defineA = "DEFINE_A";
+            const string defineB = "DEFINE_B";
+            HashSet<string> defines = new HashSet<string>() { defineA, defineB };
+
+            LineTest[] lines = new[]
+            {
+                // Defined outer block: lines after a nested #endif are still defined.
+                new LineTestParse($"#if {defineA}",     true),
+                new LineTestParse("  #if NOT_DEFINED",  false),
+                new LineTestParse("  #endif",           true),
+                new LineTestParse("...",                true),
+                new LineTestParse($"  #if {defineB}",   true),
+                new LineTestParse("  #endif",           true),
+                new LineTestParse("...",                true),
+                new LineTestParse("#endif",             true),
+
+                // Undefined outer block: lines after a nested #endif are still undefined.
+                new LineTestParse("#if NOT_DEFINED",    false),
+                new LineTestParse($"  #if {defineB}",   false),
+                new LineTestParse("  #endif",           false),
+                new LineTestParse("...",                false),
+                new LineTestParse("#endif",             true),
             };
 
             EvaluateLines(lines, defines);

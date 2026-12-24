@@ -144,7 +144,7 @@ namespace Sharpmake
             currentFile.NestedConditionBlocks.Pop();
 
             // The current line being parsed is defined if all nested 'if' blocks are defined or if we are not in any 'if' block.
-            currentFile.IsCurrentCodeBlockDefined = !currentFile.NestedConditionBlocks.Any();
+            currentFile.IsCurrentCodeBlockDefined = currentFile.NestedConditionBlocks.All(d => d.Defined);
         }
 
         public bool ShouldParseLine()
