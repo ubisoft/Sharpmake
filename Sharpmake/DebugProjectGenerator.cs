@@ -276,6 +276,21 @@ namespace Sharpmake
             };
         }
 
+        internal static string MergeStartArguments(string startArguments, bool multithreaded)
+        {
+            if (multithreaded)
+                return startArguments;
+
+            const string multithreadedFalseArg = "/multithreaded(false)";
+            if (string.IsNullOrEmpty(startArguments))
+                return multithreadedFalseArg;
+
+            if (startArguments.IndexOf("/multithreaded", StringComparison.OrdinalIgnoreCase) >= 0)
+                return startArguments;
+
+            return $"{multithreadedFalseArg} {startArguments}";
+        }
+
         /// <summary>
         /// Set up debug configuration in user file
         /// </summary>
