@@ -667,7 +667,8 @@ namespace Sharpmake.Application
                     if (generateDebugSolution)
                     {
                         LogWriteLine("Generate debug solution...");
-                        DebugProjectGenerator.GenerateDebugSolution(parameters.Sources, parameters.DebugSolutionPath, builder.Arguments, parameters.DebugSolutionStartArguments, parameters.DebugSolutionDevEnv);
+                        string debugStartArguments = DebugProjectGenerator.MergeStartArguments(parameters.DebugSolutionStartArguments, parameters.Multithreaded);
+                        DebugProjectGenerator.GenerateDebugSolution(parameters.Sources, parameters.DebugSolutionPath, builder.Arguments, debugStartArguments, parameters.DebugSolutionDevEnv);
                         builder.BuildProjectAndSolution();
                         return builder;
                     }
