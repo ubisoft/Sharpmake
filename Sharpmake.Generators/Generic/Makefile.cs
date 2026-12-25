@@ -715,16 +715,16 @@ namespace Sharpmake.Generators.Generic
                 return Util.PathGetRelative(projectFileInfo.DirectoryName, conf.TargetPath);
         }
 
-        private static void FixupLibraryNames(IList<string> paths)
+        internal static void FixupLibraryNames(IList<string> paths)
         {
             for (int i = 0; i < paths.Count; ++i)
             {
                 string libraryName = PathMakeUnix(paths[i]);
                 // We've got two kinds of way of listing a library:
                 // - With a filename without extension we must add the potential prefix and potential extension.
-                // - With a filename with a static or shared lib extension (eg. .a/.so), we shouldn't touch it as it's already set by the script.
+                // - With a filename with a static or shared lib extension (eg. .a/.so/.lib), we shouldn't touch it as it's already set by the script.
                 string extension = Path.GetExtension(libraryName).ToLowerInvariant();
-                if (extension != ".a" && extension != ".so")
+                if (extension != ".a" && extension != ".so" && extension != ".lib")
                     paths[i] = "lib" + libraryName + ".a";
                 else
                     paths[i] = libraryName;
