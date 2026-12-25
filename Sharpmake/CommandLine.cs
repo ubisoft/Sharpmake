@@ -68,9 +68,13 @@ namespace Sharpmake
             string[] commandLineArgs = Environment.GetCommandLineArgs();
             if (commandLineArgs.Length > 1)
             {
-                string commandLine = Environment.CommandLine.Remove(0, commandLineArgs[0].Length + 1);
-                commandLine = commandLine.Trim(' ', '\"');
-                return commandLine;
+                string commandLine = Environment.CommandLine.TrimStart();
+                int exeLength = commandLineArgs[0].Length;
+                if (commandLine.StartsWith("\"", StringComparison.Ordinal))
+                    exeLength += 2;
+
+                commandLine = exeLength < commandLine.Length ? commandLine.Remove(0, exeLength) : string.Empty;
+                return commandLine.Trim();
             }
 
             // No arguments except for executable
@@ -281,12 +285,23 @@ namespace Sharpmake
             int commandLineLength = commandLine.Length;
 
             StringBuilder builder = new StringBuilder();
+            bool inQuote = false;
 
             for (int i = 0; i < commandLineLength;)
             {
                 // skip white space
                 for (; i < commandLineLength && char.IsWhiteSpace(commandLine[i]); ++i)
                 {
+                }
+
+                if (i >= commandLineLength)
+                    break;
+
+                if (commandLine[i] == '\"')
+                {
+                    inQuote = !inQuote;
+                    ++i;
+                    continue;
                 }
 
                 // read parameter name
@@ -378,6 +393,8 @@ namespace Sharpmake
                 {
                 }
             }
+
+            Error.Valid(!inQuote, "Command line contains an unclosed quote" + Environment.NewLine + "\t{0}", commandLine);
 
             return parameters.ToArray();
         }
