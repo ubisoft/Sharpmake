@@ -40,7 +40,7 @@ function Get-MsBuildCmd
     param ([int]$VsVersion)
 
     #find 'where' tool
-    $VsWhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio' 'Installer' 'vswhere.exe'
+    $VsWhere = [IO.Path]::Combine(${env:ProgramFiles(x86)}, 'Microsoft Visual Studio', 'Installer', 'vswhere.exe')
     if (-not(Test-Path -Path $VsWhere -PathType Leaf))
     {
         throw "could not find '$VsWhere' file on local machine"
@@ -50,7 +50,7 @@ function Get-MsBuildCmd
     {
         # latest available visual version requested
         $vsVersions = &"$VsWhere" -latest -products * -property installationPath
-        $vsMsBuildCmd = Join-Path $vsVersions 'Common7' 'Tools'
+        $vsMsBuildCmd = [IO.Path]::Combine($vsVersions, 'Common7', 'Tools')
         if (Test-Path -Path $vsMsBuildCmd -PathType Container)
         {
             #found !
@@ -65,7 +65,7 @@ function Get-MsBuildCmd
         # scan all available versions, find the first one with visual version number in the path
         foreach ($vsVersionsItem in $vsVersions)
         {
-            $vsMsBuildCmd = Join-Path $vsVersionsItem 'Common7' 'Tools'
+            $vsMsBuildCmd = [IO.Path]::Combine($vsVersionsItem, 'Common7', 'Tools')
             if (Test-Path -Path $vsMsBuildCmd -PathType Container )
             {
                 if ($vsMsBuildCmd -like "*$VsVersion*")
@@ -143,11 +143,12 @@ try
     $binLogName = "msbuild_$configuration.binlog"
     if ($compiler -eq "dotnet")
     {
-        if ($IsWindows)
+        $onWindows = [System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform([System.Runtime.InteropServices.OSPlatform]::Windows)
+        if ($onWindows)
         {
             Write-Host "dotnet compile on Windows"
             #dotnet compile
-            $msBuildLog = Join-Path 'tmp' 'msbuild' 'windows' $binLogName
+            $msBuildLog = [IO.Path]::Combine('tmp', 'msbuild', 'windows', $binLogName)
             dotnet build `"$slnOrPrjFile`" -nologo -v m -c `"$configuration`" -bl:`"$msBuildLog`"
             if($LASTEXITCODE -ne 0)
             {
@@ -160,7 +161,7 @@ try
             Write-Host "dotnet compile on Linux"
             #dotnet compile
             $osPath = $ImageOS + $platform
-            $msBuildLog = Join-Path 'tmp' 'msbuild' $osPath $binLogName
+            $msBuildLog = [IO.Path]::Combine('tmp', 'msbuild', $osPath, $binLogName)
             dotnet build -nologo -v m -bl:`"$msBuildLog`" -p:UseAppHost=true /p:_EnableMacOSCodeSign=false `"$slnOrPrjFile`" --configuration `"$configuration`"
             if($LASTEXITCODE -ne 0)
             {
@@ -199,7 +200,7 @@ try
     {
         #msbuild compile
         Write-Host "msbuild compile"
-        $msBuildLog = Join-Path 'tmp' 'msbuild' 'windows' $binLogName
+        $msBuildLog = [IO.Path]::Combine('tmp', 'msbuild', 'windows', $binLogName)
         msbuild $slnOrPrjFile -bl:"$msBuildLog" -clp:Summary -t:rebuild -restore /nologo /verbosity:m /p:Configuration="$configuration" /p:Platform="$platform" /maxcpucount /p:CL_MPCount=$env:NUMBER_OF_PROCESSORS
         Write-Host "exit code : $LASTEXITCODE"
         if($LASTEXITCODE -and $LASTEXITCODE -ne 0)
