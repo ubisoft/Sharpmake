@@ -653,6 +653,7 @@ namespace Sharpmake
     public enum DotNetFramework
     {
         net10_0 = 1,
+        net11_0 = 2,
         v4_7 = 64,
         v4_7_1 = 128,
         v4_7_2 = 256,
@@ -681,7 +682,7 @@ namespace Sharpmake
         [Sharpmake.CompositeFragment]
         all_netframework = 960,
         [Sharpmake.CompositeFragment]
-        all_netcore = 1075821569,
+        all_netcore = 1075821571,
         [Sharpmake.CompositeFragment]
         all_netstandard = 1071644672,
         [System.Obsolete("Please use at least .net framework 4.7", true)]

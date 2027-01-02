@@ -209,7 +209,7 @@ namespace Sharpmake
     public enum DotNetFramework
     {
         net10_0 = 1 << 0,
-        // UNUSED = 1 << 1,
+        net11_0 = 1 << 1,
         // UNUSED = 1 << 2,
         // UNUSED = 1 << 3,
         // UNUSED = 1 << 4,
@@ -247,7 +247,7 @@ namespace Sharpmake
         [CompositeFragment]
         all_netframework = v4_7 | v4_7_1 | v4_7_2 | v4_8,
         [CompositeFragment]
-        all_netcore = netcore1_0 | netcore1_1 | netcore2_0 | netcore2_1 | netcore3_0 | netcore3_1 | net5_0 | net6_0 | net7_0 | net8_0 | net9_0 | net10_0,
+        all_netcore = netcore1_0 | netcore1_1 | netcore2_0 | netcore2_1 | netcore3_0 | netcore3_1 | net5_0 | net6_0 | net7_0 | net8_0 | net9_0 | net10_0 | net11_0,
         [CompositeFragment]
         all_netstandard = netstandard1_0 | netstandard1_1 | netstandard1_2 | netstandard1_3 | netstandard1_4 | netstandard1_5 | netstandard1_6 | netstandard2_0 | netstandard2_1,
 
