@@ -641,6 +641,7 @@ namespace Sharpmake
 
                     // output the project in the same folder as the solution, and the same name
                     projectConf.ProjectPath = solutionConf.SolutionPath;
+                    projectConf.AllowUpperPath = solutionConf.AllowUpperPath;
                     if (string.IsNullOrWhiteSpace(FastBuildAllProjectFileSuffix))
                         throw new Error("FastBuildAllProjectFileSuffix cannot be left empty in solution " + solutionFile);
                     projectConf.ProjectFileName = solutionFile.Key + FastBuildAllProjectFileSuffix;

@@ -24,6 +24,21 @@ namespace Sharpmake
         public List<object> Options { get; } = new List<object>();
         public Options.DefaultTarget DefaultOption { get; set; } = Sharpmake.Options.DefaultTarget.Debug;
 
+        /// <summary>
+        /// Gets or sets whether the paths of this configuration keep the casing they were written with.
+        /// </summary>
+        /// <remarks>
+        /// By default, paths are converted to lower case when running on Windows, so an output directory named
+        /// <c>Binaries</c> is generated as <c>binaries</c>. Casing is always kept on the other operating systems.
+        /// <para>Set it to the same value in all the configurations written to the same project or solution file.</para>
+        /// <para>This only affects directories and files set on the configuration. For the names of the generated files,
+        /// see <see cref="Project.IsFileNameToLower"/>, <see cref="Project.IsTargetFileNameToLower"/> and
+        /// <see cref="Solution.IsFileNameToLower"/>.</para>
+        /// </remarks>
+        public bool AllowUpperPath { get; set; } = false;
+
+        internal bool ForcePathsToLower => !AllowUpperPath && !Util.IsRunningOnUnix();
+
         internal virtual void Construct(object owner, ITarget target)
         {
             Owner = owner;

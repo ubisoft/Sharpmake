@@ -518,7 +518,7 @@ namespace Sharpmake
             ResolveAll = ResolveKey | ResolveValue
         }
 
-        internal static void ResolvePathAndFixCase(string root, KeyValuePairResolveType resolveType, ref HashSet<KeyValuePair<string, string>> paths)
+        internal static void ResolvePathAndFixCase(string root, KeyValuePairResolveType resolveType, ref HashSet<KeyValuePair<string, string>> paths, bool forceToLower)
         {
             if (paths.Count == 0)
                 return;
@@ -529,10 +529,10 @@ namespace Sharpmake
                 string value = keyValuePair.Value;
 
                 if (resolveType.HasFlag(KeyValuePairResolveType.ResolveKey))
-                    key = ResolvePathAndFixCase(root, key);
+                    key = ResolvePathAndFixCase(root, key, forceToLower);
 
                 if (resolveType.HasFlag(KeyValuePairResolveType.ResolveValue))
-                    value = ResolvePathAndFixCase(root, value);
+                    value = ResolvePathAndFixCase(root, value, forceToLower);
 
                 if (keyValuePair.Key != key || keyValuePair.Value != value)
                 {
@@ -544,29 +544,39 @@ namespace Sharpmake
 
         public static void ResolvePath(string root, ref Strings paths)
         {
-            List<string> sortedPaths = paths.Values;
-            foreach (string path in sortedPaths)
-            {
-                string resolvedPath = ResolvePath(root, path);
-                paths.UpdateValue(path, resolvedPath);
-            }
+            ResolvePath(root, ref paths, !Util.IsRunningOnUnix());
         }
 
-        internal static void ResolvePathAndFixCase(string root, ref Strings paths)
+        internal static void ResolvePath(string root, ref Strings paths, bool forceToLower)
         {
             List<string> sortedPaths = paths.Values;
             foreach (string path in sortedPaths)
             {
-                string fixedCase = ResolvePathAndFixCase(root, path);
+                string resolvedPath = ResolvePath(root, path, forceToLower);
+                paths.UpdateValue(path, resolvedPath);
+            }
+        }
+
+        internal static void ResolvePathAndFixCase(string root, ref Strings paths, bool forceToLower)
+        {
+            List<string> sortedPaths = paths.Values;
+            foreach (string path in sortedPaths)
+            {
+                string fixedCase = ResolvePathAndFixCase(root, path, forceToLower);
                 paths.UpdateValue(path, fixedCase);
             }
         }
 
         public static void ResolvePath(string root, ref OrderableStrings paths)
         {
+            ResolvePath(root, ref paths, !Util.IsRunningOnUnix());
+        }
+
+        internal static void ResolvePath(string root, ref OrderableStrings paths, bool forceToLower)
+        {
             for (int i = 0; i < paths.Count; ++i)
             {
-                string resolvedPath = ResolvePath(root, paths[i]);
+                string resolvedPath = ResolvePath(root, paths[i], forceToLower);
                 i = paths.SetOrRemoveAtIndex(i, resolvedPath);
             }
             paths.Sort();
@@ -587,6 +597,11 @@ namespace Sharpmake
             path = ResolvePath(root, path);
         }
 
+        internal static void ResolvePath(string root, ref string path, bool forceToLower)
+        {
+            path = ResolvePath(root, path, forceToLower);
+        }
+
         internal static void ResolvePathAndFixCase(string root, ref string path)
         {
             path = ResolvePathAndFixCase(root, path);
@@ -594,12 +609,22 @@ namespace Sharpmake
 
         public static string ResolvePath(string root, string path)
         {
-            return Util.PathGetAbsolute(root, Util.PathMakeStandard(path));
+            return ResolvePath(root, path, !Util.IsRunningOnUnix());
+        }
+
+        internal static string ResolvePath(string root, string path, bool forceToLower)
+        {
+            return Util.PathGetAbsolute(root, Util.PathMakeStandard(path, forceToLower));
         }
 
         internal static string ResolvePathAndFixCase(string root, string path)
         {
-            string resolvedPath = ResolvePath(root, path);
+            return ResolvePathAndFixCase(root, path, !Util.IsRunningOnUnix());
+        }
+
+        internal static string ResolvePathAndFixCase(string root, string path, bool forceToLower)
+        {
+            string resolvedPath = ResolvePath(root, path, forceToLower);
             return GetCapitalizedPath(resolvedPath);
         }
 
