@@ -25,5 +25,18 @@ namespace Sharpmake.UnitTests
             Assert.That(DotNetFramework.net11_0.IsDotNetFramework(), Is.False);
             Assert.That(DotNetFramework.net11_0.IsDotNetStandard(), Is.False);
         }
+
+        [Test]
+        public void SharpmakeRunsOnNet11()
+        {
+            Assert.That(Assembler.SharpmakeDotNetFramework, Is.EqualTo(DotNetFramework.net11_0));
+        }
+
+        // The debug solution targets SharpmakeDotNetFramework, and Visual Studio 2022 cannot load the .NET 11 SDK.
+        [Test]
+        public void DebugSolutionDefaultsToAVisualStudioThatSupportsNet11()
+        {
+            Assert.That(DebugProjectGenerator.DefaultDevEnv, Is.EqualTo(DevEnv.vs2026));
+        }
     }
 }

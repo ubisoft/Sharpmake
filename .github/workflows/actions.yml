@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-26, windows-2022]
-        framework: [net8.0]
+        framework: [net11.0]
         configuration: [Debug, Release]
     uses: ./.github/workflows/build.yml
     with:
@@ -35,16 +35,16 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2022]
-        framework: [net8.0]
+        framework: [net11.0]
 
     steps:
       - name: Checkout the repo
         uses: actions/checkout@v7.0.1
 
-      - name: Setup .NET 8
+      - name: Setup .NET 11
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Download sharpmake ${{ matrix.framework }} ${{ runner.os }}-release binaries
         uses: actions/download-artifact@v8
@@ -90,6 +90,22 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
+
+      # Sharpmake runs on .NET 11. Only its runtime is installed here: the MSBuild of Visual Studio 2022 always
+      # picks the newest SDK, and it cannot load the .NET 11 one.
+      - name: Setup .NET 11 runtime (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile "$env:RUNNER_TEMP/dotnet-install.ps1"
+          & "$env:RUNNER_TEMP/dotnet-install.ps1" -Channel 11.0 -Runtime dotnet -InstallDir $env:DOTNET_ROOT
+
+      - name: Setup .NET 11 runtime (Linux and macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          curl -sSfL https://dot.net/v1/dotnet-install.sh -o "$RUNNER_TEMP/dotnet-install.sh"
+          bash "$RUNNER_TEMP/dotnet-install.sh" --channel 11.0 --runtime dotnet --install-dir "$DOTNET_ROOT"
 
       # Setting a VS_VERSION_SUFFIX variable for use by steps that are using solutions specific to VS2019 or VS2022
       - name: SetVSVersionSuffix-VS2019

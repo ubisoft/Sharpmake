@@ -2,7 +2,7 @@
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Sharpmake.CommonPlatforms")]
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Sharpmake.Generators")]
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Sharpmake.UnitTests")]
-[assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v8.0", FrameworkDisplayName=".NET 8.0")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v11.0", FrameworkDisplayName=".NET 11.0")]
 namespace Sharpmake.Analyzer
 {
     public static class Analyzer
@@ -74,8 +74,8 @@ namespace Sharpmake
     }
     public class Assembler
     {
-        public const Sharpmake.DotNetFramework SharpmakeDotNetFramework = 1048576;
-        public const Sharpmake.Options.CSharp.LanguageVersion SharpmakeScriptsCSharpVersion = 17;
+        public const Sharpmake.DotNetFramework SharpmakeDotNetFramework = 2;
+        public const Sharpmake.Options.CSharp.LanguageVersion SharpmakeScriptsCSharpVersion = 20;
         public bool UseDefaultParsers;
         [System.Obsolete("Default references are always used.")]
         public bool UseDefaultReferences;
