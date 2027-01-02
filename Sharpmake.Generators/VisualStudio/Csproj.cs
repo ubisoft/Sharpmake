@@ -3723,7 +3723,9 @@ namespace Sharpmake.Generators.VisualStudio
             Options.Option(Options.CSharp.LanguageVersion.CSharp10, () => { options["LanguageVersion"] = "10.0"; }),
             Options.Option(Options.CSharp.LanguageVersion.CSharp11, () => { options["LanguageVersion"] = "11.0"; }),
             Options.Option(Options.CSharp.LanguageVersion.CSharp12, () => { options["LanguageVersion"] = "12.0"; }),
-            Options.Option(Options.CSharp.LanguageVersion.CSharp13, () => { options["LanguageVersion"] = "13.0"; })
+            Options.Option(Options.CSharp.LanguageVersion.CSharp13, () => { options["LanguageVersion"] = "13.0"; }),
+            Options.Option(Options.CSharp.LanguageVersion.CSharp14, () => { options["LanguageVersion"] = "14.0"; }),
+            Options.Option(Options.CSharp.LanguageVersion.CSharp15, () => { options["LanguageVersion"] = "15.0"; })
             );
 
             SelectOption(

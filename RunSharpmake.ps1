@@ -17,14 +17,14 @@ the configuration used to compile Sharpmake. Default to 'Release'.
 Used to find the folder from where sharpmake.application is run.
 
 .PARAMETER framework
-the framework used to compile Sharpmake. Default to 'net6.0'. 
+the framework used to compile Sharpmake. Default to 'net11.0'. 
 Used to find the folder from where sharpmake.application is run.
 
 .PARAMETER devenvVersion
 if set, this parameter is passed as '/devenvversion' parameter to Sharpmake application. Omit if not required.
 
 #>
-param ([string] $workingDirectory="./", [string] $sharpmakeFile='Sharpmake.Main.sharpmake.cs', [string] $configuration='Release', [string] $framework='net6.0', [string] $devenvVersion)
+param ([string] $workingDirectory="./", [string] $sharpmakeFile='Sharpmake.Main.sharpmake.cs', [string] $configuration='Release', [string] $framework='net11.0', [string] $devenvVersion)
 
 try 
 {

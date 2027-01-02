@@ -1,8 +1,8 @@
-# Initial stage perform makefile generation with Sharpmake using .NET 8 runtime image.
+# Initial stage perform makefile generation with Sharpmake using .NET 11 runtime image.
 # This environment contains only .NET runtime necessary to execute Sharpmake.
-FROM  mcr.microsoft.com/dotnet/runtime:8.0 AS sharpmake-env
+FROM  mcr.microsoft.com/dotnet/runtime:11.0 AS sharpmake-env
 
-ARG FRAMEWORK=net8.0
+ARG FRAMEWORK=net11.0
 
 # Copy binaries and sample to container.
 # Sharpmake binaries are assumed to exists prior to build the container.

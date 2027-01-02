@@ -1,6 +1,6 @@
 ﻿[assembly: Sharpmake.SharpmakeExtension]
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Sharpmake.UnitTests")]
-[assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v8.0", FrameworkDisplayName=".NET 8.0")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v11.0", FrameworkDisplayName=".NET 11.0")]
 namespace Sharpmake
 {
     public static class Android

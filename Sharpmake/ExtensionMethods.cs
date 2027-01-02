@@ -96,6 +96,8 @@ namespace Sharpmake
                     return "net9.0";
                 case DotNetFramework.net10_0:
                     return "net10.0";
+                case DotNetFramework.net11_0:
+                    return "net11.0";
                 case DotNetFramework.all_netframework:
                 case DotNetFramework.all_netcore:
                 case DotNetFramework.all_netstandard:
@@ -143,6 +145,8 @@ namespace Sharpmake
                     return "net9.0";
                 case DotNetFramework.net10_0:
                     return "net10.0";
+                case DotNetFramework.net11_0:
+                    return "net11.0";
                 case DotNetFramework.netstandard1_0:
                     return "netstandard1.0";
                 case DotNetFramework.netstandard1_1:
