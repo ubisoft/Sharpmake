@@ -263,8 +263,8 @@ namespace Sharpmake
                 resolver.RemoveParameter("conf");
                 resolver.RemoveParameter("target");
 
-                Util.ResolvePath(Solution.SharpmakeCsPath, ref SolutionPath);
-                Util.ResolvePath(Solution.SharpmakeCsPath, ref MasterBffDirectory);
+                Util.ResolvePath(Solution.SharpmakeCsPath, ref SolutionPath, ForcePathsToLower);
+                Util.ResolvePath(Solution.SharpmakeCsPath, ref MasterBffDirectory, ForcePathsToLower);
                 if (Solution.IsFileNameToLower)
                 {
                     SolutionFileName = SolutionFileName.ToLower();

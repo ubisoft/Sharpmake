@@ -1676,7 +1676,7 @@ namespace Sharpmake
 
         public static string GetAppxManifestFileName(Project.Configuration conf)
         {
-            return Path.GetFullPath(PathMakeStandard(conf.AppxManifestFilePath));
+            return Path.GetFullPath(PathMakeStandard(conf.AppxManifestFilePath, conf.ForcePathsToLower));
         }
 
         /// <summary>

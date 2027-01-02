@@ -2907,57 +2907,57 @@ namespace Sharpmake
                     CompilerPdbFilePath = null;
                 resolver.Resolve(this);
 
-                Util.ResolvePath(Project.SharpmakeCsPath, ref ProjectPath);
+                Util.ResolvePath(Project.SharpmakeCsPath, ref ProjectPath, ForcePathsToLower);
                 if (DebugBreaks.ShouldBreakOnProjectPath(DebugBreaks.Context.Resolving, Path.Combine(ProjectPath, ProjectFileName) + (Project is CSharpProject ? ".csproj" : ".vcxproj"), this))
                     System.Diagnostics.Debugger.Break();
                 if (IntermediatePath != null)
-                    Util.ResolvePath(Project.SharpmakeCsPath, ref IntermediatePath);
+                    Util.ResolvePath(Project.SharpmakeCsPath, ref IntermediatePath, ForcePathsToLower);
                 if (!string.IsNullOrEmpty(BaseIntermediateOutputPath))
-                    Util.ResolvePath(Project.SharpmakeCsPath, ref BaseIntermediateOutputPath);
-                Util.ResolvePath(Project.SharpmakeCsPath, ref LibraryPaths);
-                Util.ResolvePathAndFixCase(Project.SharpmakeCsPath, ref TargetCopyFiles);
-                Util.ResolvePath(Project.SharpmakeCsPath, ref TargetCopyFilesPath);
-                Util.ResolvePathAndFixCase(Project.SharpmakeCsPath, Util.KeyValuePairResolveType.ResolveAll, ref EventPostBuildCopies);
-                Util.ResolvePathAndFixCase(Project.SharpmakeCsPath, Util.KeyValuePairResolveType.ResolveKey, ref TargetCopyFilesToSubDirectory);
-                Util.ResolvePath(Project.SharpmakeCsPath, ref TargetDependsFiles);
-                Util.ResolvePath(Project.SharpmakeCsPath, ref TargetPath);
-                Util.ResolvePath(Project.SharpmakeCsPath, ref TargetLibraryPath);
-                Util.ResolvePath(Project.SharpmakeCsPath, ref AdditionalUsingDirectories);
+                    Util.ResolvePath(Project.SharpmakeCsPath, ref BaseIntermediateOutputPath, ForcePathsToLower);
+                Util.ResolvePath(Project.SharpmakeCsPath, ref LibraryPaths, ForcePathsToLower);
+                Util.ResolvePathAndFixCase(Project.SharpmakeCsPath, ref TargetCopyFiles, ForcePathsToLower);
+                Util.ResolvePath(Project.SharpmakeCsPath, ref TargetCopyFilesPath, ForcePathsToLower);
+                Util.ResolvePathAndFixCase(Project.SharpmakeCsPath, Util.KeyValuePairResolveType.ResolveAll, ref EventPostBuildCopies, ForcePathsToLower);
+                Util.ResolvePathAndFixCase(Project.SharpmakeCsPath, Util.KeyValuePairResolveType.ResolveKey, ref TargetCopyFilesToSubDirectory, ForcePathsToLower);
+                Util.ResolvePath(Project.SharpmakeCsPath, ref TargetDependsFiles, ForcePathsToLower);
+                Util.ResolvePath(Project.SharpmakeCsPath, ref TargetPath, ForcePathsToLower);
+                Util.ResolvePath(Project.SharpmakeCsPath, ref TargetLibraryPath, ForcePathsToLower);
+                Util.ResolvePath(Project.SharpmakeCsPath, ref AdditionalUsingDirectories, ForcePathsToLower);
                 if (_blobPath != null)
-                    Util.ResolvePath(Project.SharpmakeCsPath, ref _blobPath);
+                    Util.ResolvePath(Project.SharpmakeCsPath, ref _blobPath, ForcePathsToLower);
 
                 // workaround for export projects: they do not generate pdb, so no need to resolve their paths
                 if (Project.SharpmakeProjectType != ProjectTypeAttribute.Export)
                 {
                     // Reset to the default if the script set it to an empty string.
                     if (!string.IsNullOrEmpty(LinkerPdbFilePath))
-                        Util.ResolvePath(Project.SharpmakeCsPath, ref LinkerPdbFilePath);
+                        Util.ResolvePath(Project.SharpmakeCsPath, ref LinkerPdbFilePath, ForcePathsToLower);
                     if (!string.IsNullOrEmpty(CompilerPdbFilePath))
-                        Util.ResolvePath(Project.SharpmakeCsPath, ref CompilerPdbFilePath);
+                        Util.ResolvePath(Project.SharpmakeCsPath, ref CompilerPdbFilePath, ForcePathsToLower);
                 }
                 if (PrecompHeaderOutputFolder != null)
-                    Util.ResolvePath(Project.SharpmakeCsPath, ref PrecompHeaderOutputFolder);
+                    Util.ResolvePath(Project.SharpmakeCsPath, ref PrecompHeaderOutputFolder, ForcePathsToLower);
 
-                Util.ResolvePath(Project.SourceRootPath, ref SourceFilesBuildExclude);
-                Util.ResolvePath(Project.SourceRootPath, ref IncludePaths);
-                Util.ResolvePath(Project.SourceRootPath, ref IncludePrivatePaths);
-                Util.ResolvePath(Project.SourceRootPath, ref IncludeSystemPaths);
-                Util.ResolvePath(Project.SourceRootPath, ref PrecompSourceExclude);
-                Util.ResolvePath(Project.SourceRootPath, ref PrecompSourceExcludeFolders);
-                Util.ResolvePath(Project.SourceRootPath, ref ConsumeWinRTExtensions);
-                Util.ResolvePath(Project.SourceRootPath, ref ExcludeWinRTExtensions);
-                Util.ResolvePath(Project.SourceRootPath, ref ResourceIncludePaths);
-                Util.ResolvePath(Project.SourceRootPath, ref ResourceIncludePrivatePaths);
-                Util.ResolvePath(Project.SourceRootPath, ref SourceFilesExceptionsEnabled);
-                Util.ResolvePath(Project.SourceRootPath, ref SourceFilesExceptionsEnabledWithExternC);
-                Util.ResolvePath(Project.SourceRootPath, ref SourceFilesExceptionsEnabledWithSEH);
-                Util.ResolvePath(Project.SourceRootPath, ref AdditionalManifestFiles);
+                Util.ResolvePath(Project.SourceRootPath, ref SourceFilesBuildExclude, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref IncludePaths, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref IncludePrivatePaths, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref IncludeSystemPaths, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref PrecompSourceExclude, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref PrecompSourceExcludeFolders, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref ConsumeWinRTExtensions, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref ExcludeWinRTExtensions, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref ResourceIncludePaths, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref ResourceIncludePrivatePaths, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref SourceFilesExceptionsEnabled, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref SourceFilesExceptionsEnabledWithExternC, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref SourceFilesExceptionsEnabledWithSEH, ForcePathsToLower);
+                Util.ResolvePath(Project.SourceRootPath, ref AdditionalManifestFiles, ForcePathsToLower);
                 if (!string.IsNullOrEmpty(XmlDocumentationFile))
-                    Util.ResolvePath(Project.SourceRootPath, ref XmlDocumentationFile);
+                    Util.ResolvePath(Project.SourceRootPath, ref XmlDocumentationFile, ForcePathsToLower);
 
                 if (ModuleDefinitionFile != null)
                 {
-                    Util.ResolvePath(Project.SourceRootPath, ref ModuleDefinitionFile);
+                    Util.ResolvePath(Project.SourceRootPath, ref ModuleDefinitionFile, ForcePathsToLower);
                 }
 
                 if (Project.IsFileNameToLower)
@@ -3004,21 +3004,21 @@ namespace Sharpmake
                 foreach (var customFileBuildStep in CustomFileBuildSteps)
                 {
                     customFileBuildStep.Resolve(resolver);
-                    Util.ResolvePath(Project.SourceRootPath, ref customFileBuildStep.KeyInput);
+                    Util.ResolvePath(Project.SourceRootPath, ref customFileBuildStep.KeyInput, ForcePathsToLower);
 
                     if(!customFileBuildStep.UseExecutableFromSystemPath)
                     {
-                        Util.ResolvePath(Project.SourceRootPath, ref customFileBuildStep.Executable);
+                        Util.ResolvePath(Project.SourceRootPath, ref customFileBuildStep.Executable, ForcePathsToLower);
                     }
 
-                    Util.ResolvePath(Project.SourceRootPath, ref customFileBuildStep.Output);
-                    Util.ResolvePath(Project.SourceRootPath, ref customFileBuildStep.AdditionalInputs);
+                    Util.ResolvePath(Project.SourceRootPath, ref customFileBuildStep.Output, ForcePathsToLower);
+                    Util.ResolvePath(Project.SourceRootPath, ref customFileBuildStep.AdditionalInputs, ForcePathsToLower);
                 }
 
                 if (CustomBuildSettings != null)
                 {
                     CustomBuildSettings.Resolve(resolver);
-                    Util.ResolvePath(Project.SourceRootPath, ref CustomBuildSettings.OutputFile);
+                    Util.ResolvePath(Project.SourceRootPath, ref CustomBuildSettings.OutputFile, ForcePathsToLower);
                 }
 
                 foreach (var option in Options)
@@ -3029,15 +3029,15 @@ namespace Sharpmake
                         pathOption.Path = resolver.Resolve(pathOption.Path);
                         if (pathOption.Path != null)
                         {
-                            Util.ResolvePath(Project.SourceRootPath, ref pathOption.Path);
+                            Util.ResolvePath(Project.SourceRootPath, ref pathOption.Path, ForcePathsToLower);
                         }
                     }
                 }
 
                 foreach (var filter in ForcedIncludesFilters)
                 {
-                    Util.ResolvePath(Project.SourceRootPath, ref filter.ExcludeFiles);
-                    Util.ResolvePath(Project.SourceRootPath, ref filter.FilterFiles);
+                    Util.ResolvePath(Project.SourceRootPath, ref filter.ExcludeFiles, ForcePathsToLower);
+                    Util.ResolvePath(Project.SourceRootPath, ref filter.FilterFiles, ForcePathsToLower);
                 }
 
                 foreach (var eventDictionary in new[]{
@@ -3074,7 +3074,7 @@ namespace Sharpmake
                 if (PrecompSource != null)
                     PrecompSource = Util.SimplifyPath(PrecompSource);
 
-                ProjectReferencesByPath.Resolve(Project.SourceRootPath, resolver);
+                ProjectReferencesByPath.Resolve(Project.SourceRootPath, resolver, ForcePathsToLower);
 
                 resolver.RemoveParameter("conf");
                 resolver.RemoveParameter("target");
@@ -3349,7 +3349,7 @@ namespace Sharpmake
                 }
 
 
-                internal void Resolve(string sourceRootPath, Resolver resolver)
+                internal void Resolve(string sourceRootPath, Resolver resolver, bool forceToLower)
                 {
                     if (IsResolved)
                         return;
@@ -3360,7 +3360,7 @@ namespace Sharpmake
                         {
                             Info projectInfo = _projectsInfos[i];
                             string path = resolver.Resolve(projectInfo.projectFilePath);
-                            Util.ResolvePath(sourceRootPath, ref path);
+                            Util.ResolvePath(sourceRootPath, ref path, forceToLower);
                             projectInfo.projectFilePath = path;
                         }
                     }
@@ -3813,7 +3813,7 @@ namespace Sharpmake
                                 if ((Output == OutputType.Exe || ExecuteTargetCopy)
                                     && dependency.AllowOutputDllCopy
                                     && dependencySetting.HasFlag(DependencySetting.LibraryFiles)
-                                    && dependency.TargetPath != TargetPath)
+                                    && !FileSystemStringComparer.Default.Equals(dependency.TargetPath, TargetPath))
                                 {
                                     // If using OnlyBuildOrder, ExecuteTargetCopy must be set to enable the copy.
                                     if (dependencySetting != DependencySetting.OnlyBuildOrder || ExecuteTargetCopy)

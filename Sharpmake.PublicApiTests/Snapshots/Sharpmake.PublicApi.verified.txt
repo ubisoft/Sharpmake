@@ -462,6 +462,7 @@ namespace Sharpmake
     public class Configuration
     {
         public Configuration() { }
+        public bool AllowUpperPath { get; set; }
         public Sharpmake.DevEnv Compiler { get; }
         public Sharpmake.Options.DefaultTarget DefaultOption { get; set; }
         public System.Collections.Generic.List<object> Options { get; }
