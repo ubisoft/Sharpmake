@@ -2113,6 +2113,8 @@ namespace Sharpmake
                 CSharp11 = 16,
                 CSharp12 = 17,
                 CSharp13 = 18,
+                CSharp14 = 19,
+                CSharp15 = 20,
             }
             public class ManifestCertificateThumbprint : Sharpmake.Options.StringOption
             {

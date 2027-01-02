@@ -837,7 +837,7 @@ namespace Sharpmake
             yield break;
         }
 
-        private static LanguageVersion ConvertSharpmakeOptionToLanguageVersion(Options.CSharp.LanguageVersion languageVersion)
+        internal static LanguageVersion ConvertSharpmakeOptionToLanguageVersion(Options.CSharp.LanguageVersion languageVersion)
         {
             switch (languageVersion)
             {
@@ -877,6 +877,12 @@ namespace Sharpmake
                     return LanguageVersion.CSharp11;
                 case Options.CSharp.LanguageVersion.CSharp12:
                     return LanguageVersion.CSharp12;
+                case Options.CSharp.LanguageVersion.CSharp13:
+                    return LanguageVersion.CSharp13;
+                case Options.CSharp.LanguageVersion.CSharp14:
+                    return LanguageVersion.CSharp14;
+                case Options.CSharp.LanguageVersion.CSharp15:
+                    return LanguageVersion.CSharp15;
                 default:
                     throw new NotImplementedException($"Don't know how to convert sharpmake option {languageVersion} to language version");
             }

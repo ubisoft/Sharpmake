@@ -492,6 +492,8 @@ namespace Sharpmake
                 CSharp11,
                 CSharp12,
                 CSharp13,
+                CSharp14,
+                CSharp15,
             }
 
             // Disable warning MSB3270 when disabled
